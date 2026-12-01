@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Upload, Link2, FileSpreadsheet, Pencil, Trash2, CheckCircle2, AlertTriangle, X } from 'lucide-react';
 import { adminService } from '../../services/admin.service';
 import { resourceService } from '../../services/resource.service';
+import { API_BASE_URL } from '../../services/api';
 
 export default function AdminResourcesPage({ defaultCategorySlug = '', pageTitle = 'Resource Management' }) {
   const [searchParams] = useSearchParams();
@@ -202,7 +203,7 @@ export default function AdminResourcesPage({ defaultCategorySlug = '', pageTitle
     setSelectedIds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
-  const apiBase = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
+  const apiBase = API_BASE_URL;
 
   const switchTab = (nextTab) => {
     setFeedback({ type: '', text: '' });
